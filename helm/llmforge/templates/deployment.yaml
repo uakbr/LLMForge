@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "llmforge.fullname" . }}-api
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels:
+      app: {{ include "llmforge.fullname" . }}-api
+  template:
+    metadata:
+      labels:
+        app: {{ include "llmforge.fullname" . }}-api
+    spec:
+      containers:
+        - name: api
+          image: {{ .Values.api.image }}
+          ports:
+            - containerPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "llmforge.fullname" . }}-operator
+spec:
+  replicas: {{ .Values.operator.replicas }}
+  selector:
+    matchLabels:
+      app: {{ include "llmforge.fullname" . }}-operator
+  template:
+    metadata:
+      labels:
+        app: {{ include "llmforge.fullname" . }}-operator
+    spec:
+      containers:
+        - name: operator
+          image: {{ .Values.operator.image }}
+          args: ["kopf", "run", "-m", "llmforge.operator.training_operator"]

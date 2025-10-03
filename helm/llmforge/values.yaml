@@ -1,0 +1,9 @@
+api:
+  image: ghcr.io/llmforge/api:latest
+  replicas: 1
+operator:
+  image: ghcr.io/llmforge/operator:latest
+  replicas: 1
+worker:
+  image: ghcr.io/llmforge/worker:latest
+  replicas: 1

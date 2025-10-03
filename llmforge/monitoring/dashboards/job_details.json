@@ -1,0 +1,23 @@
+{
+  "title": "LLMForge Job Details",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Training Loss",
+      "targets": [
+        {
+          "expr": "llmforge_training_loss"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Learning Rate",
+      "targets": [
+        {
+          "expr": "llmforge_learning_rate"
+        }
+      ]
+    }
+  ]
+}

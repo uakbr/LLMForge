@@ -1,0 +1,7 @@
+algorithm: sft
+model:
+  name: gpt2
+dataset:
+  name: synthetic
+training:
+  epochs: 1

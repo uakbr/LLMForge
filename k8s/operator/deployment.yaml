@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llmforge-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llmforge-operator
+  template:
+    metadata:
+      labels:
+        app: llmforge-operator
+    spec:
+      serviceAccountName: llmforge-operator
+      containers:
+        - name: operator
+          image: ghcr.io/llmforge/operator:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: KUBECONFIG
+              value: /var/run/secrets/kubernetes.io/serviceaccount/token
+          resources:
+            limits:
+              memory: "256Mi"
+              cpu: "200m"
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: llmforge-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: llmforge-operator
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: ["llmforge.io"]
+    resources: ["trainingjobs", "trainingjobs/status"]
+    verbs: ["get", "list", "watch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: llmforge-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: llmforge-operator
+subjects:
+  - kind: ServiceAccount
+    name: llmforge-operator
+    namespace: default

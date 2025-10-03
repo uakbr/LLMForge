@@ -1,0 +1,28 @@
+apiVersion: llmforge.io/v1alpha1
+kind: TrainingJob
+metadata:
+  name: gpt2-sft
+spec:
+  algorithm: sft
+  model:
+    name: gpt2
+  dataset:
+    name: wikitext
+    split: train[:1000]
+  training:
+    epochs: 1
+    batchSize: 2
+    learningRate: 5e-5
+    distributed:
+      worldSize: 2
+      backend: nccl
+  resources:
+    gpus: 2
+    cpus: 8
+    memory: 32Gi
+  checkpointing:
+    interval: 500
+    path: /mnt/checkpoints
+  profiling:
+    enabled: true
+    interval: 100

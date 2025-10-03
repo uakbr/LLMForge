@@ -1,0 +1,23 @@
+{
+  "title": "LLMForge Training Overview",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Active Jobs",
+      "targets": [
+        {
+          "expr": "llmforge_active_jobs"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Queue Depth",
+      "targets": [
+        {
+          "expr": "llmforge_queue_depth"
+        }
+      ]
+    }
+  ]
+}

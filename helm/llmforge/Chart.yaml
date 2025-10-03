@@ -1,0 +1,5 @@
+apiVersion: v2
+name: llmforge
+version: 0.1.0
+description: Helm chart for deploying LLMForge components
+appVersion: "0.1.0"

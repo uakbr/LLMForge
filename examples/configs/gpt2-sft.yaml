@@ -1,0 +1,18 @@
+algorithm: sft
+model:
+  name: gpt2
+dataset:
+  name: wikitext
+  split: train[:1024]
+training:
+  epochs: 1
+  batchSize: 2
+  learningRate: 5e-5
+  distributed:
+    worldSize: 1
+    backend: gloo
+  profiling:
+    enabled: true
+    interval: 50
+resources:
+  gpus: 1

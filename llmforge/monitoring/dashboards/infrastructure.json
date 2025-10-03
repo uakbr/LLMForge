@@ -1,0 +1,23 @@
+{
+  "title": "LLMForge Infrastructure",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Node Memory",
+      "targets": [
+        {
+          "expr": "sum(node_memory_MemAvailable_bytes)"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Node GPU Utilization",
+      "targets": [
+        {
+          "expr": "avg(nvidia_gpu_utilization)"
+        }
+      ]
+    }
+  ]
+}
